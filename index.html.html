@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine ❤️</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ff5f9e, #8b0037);
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+      border-radius: 25px;
+      padding: 40px 25px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+      max-width: 420px;
+      width: 100%;
+      animation: fadeIn 1.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 15px; }
+    p { font-size: 1.05rem; margin-bottom: 25px; }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    .yes { background: linear-gradient(45deg, #ff2d75, #ff7aa2); color: white; font-weight: bold; }
+    .yes:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(255, 100, 150, 0.9); }
+
+    .no { background: transparent; border: 1px solid rgba(255,255,255,0.7); color: #fff; }
+
+    .quote {
+      position: absolute;
+      pointer-events: none;
+      font-size: 0.95rem;
+      color: #ffd1e6;
+      animation: floatUp 2.8s ease-out forwards;
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba(0,0,0,0.4);
+      z-index: 5;
+    }
+
+    .love-photo {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 15px auto;
+      display: block;
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+      animation: popIn 1s ease forwards;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fadeIn { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+    @keyframes floatUp { from {opacity:1; transform:translateY(0);} to {opacity:0; transform:translateY(-90px);} }
+    @keyframes popIn { from {transform:scale(0);} to {transform:scale(1);} }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5rem; }
+      p { font-size: 0.95rem; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card" id="card">
+  <h1>Anjali, Will You Be My Valentine? 💖</h1>
+  <p>Kesh’s world is more beautiful because you’re in it ✨</p>
+  <div class="buttons">
+    <button class="yes" onclick="startLove()">Yes ❤️</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-background-112191.mp3"></audio>
+
+<script>
+  const quotes = [
+    "You are my today and all of my tomorrows 💕",
+    "With you, life feels like a beautiful dream ✨",
+    "My favorite place is next to you ❤️",
+    "Every love story is special, but ours is my favorite 🌹",
+    "I fall for you more every single day 💖",
+    "You + Me = Forever ♾️"
+  ];
+
+  document.addEventListener('click', (e) => {
+    const quote = document.createElement('div');
+    quote.className = 'quote';
+    quote.innerText = quotes[Math.floor(Math.random() * quotes.length)];
+    quote.style.left = e.pageX + 'px';
+    quote.style.top = e.pageY + 'px';
+    document.body.appendChild(quote);
+    setTimeout(() => quote.remove(), 2800);
+  });
+
+  // Move NO button anywhere on screen but NEVER outside viewport
+  const noBtn = document.getElementById('noBtn');
+
+  function moveNoButton() {
+    const padding = 10;
+
+    // Make button float relative to screen
+    noBtn.style.position = 'fixed';
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - btnWidth - padding;
+    const maxY = window.innerHeight - btnHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  noBtn.addEventListener('mouseover', moveNoButton);
+  noBtn.addEventListener('touchstart', moveNoButton);
+
+  function startLove() {
+    document.getElementById('card').innerHTML = `
+      <h1>Yayyy Anjali said YES! 💖</h1>
+      <img src="https://i.postimg.cc/Bngs63bP/Whats-App-Image-2026-02-03-at-11-33-26-PM.jpg" class="love-photo">
+      <p>Kesh is officially the luckiest person alive 🥰</p>
+      <p>Happy Valentine’s Day ❤️</p>
+    `;
+    document.getElementById('bgMusic').play();
+    fireworksActive = true;
+  }
+
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  let fireworksActive = false;
+  let particles = [];
+
+  function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function createHeart(x, y) {
+    for (let i = 0; i < 40; i++) particles.push({x,y,angle:Math.random()*Math.PI*2,life:60});
+  }
+
+  function drawHeartParticle(p) {
+    const t = p.angle;
+    const dx = 16 * Math.pow(Math.sin(t), 3);
+    const dy = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+    ctx.fillStyle = `hsl(${Math.random()*360},100%,70%)`;
+    ctx.fillRect(p.x + dx, p.y + dy, 2, 2);
+  }
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if (fireworksActive && Math.random() < 0.08) createHeart(Math.random()*canvas.width, Math.random()*canvas.height/2);
+    particles.forEach((p,i)=>{ drawHeartParticle(p); if(--p.life<=0) particles.splice(i,1); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+</body>
+</html>
